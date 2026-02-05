@@ -1,0 +1,878 @@
+:root {
+    --neon-lime: #ccff00;
+    --dark-bg: #0a0a0a;
+    --navy: #1e293b;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fafafa;
+    overflow-x: hidden;
+    transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: none;
+    /* Hide default cursor */
+}
+
+/* Custom Cursor Styles */
+.custom-cursor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    mix-blend-mode: difference;
+}
+
+.cursor-ring {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        width 0.3s ease,
+        height 0.3s ease,
+        border-color 0.3s ease;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: #000;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+}
+
+body.dark-mode .cursor-ring {
+    border-color: #ccff00;
+}
+
+body.dark-mode .cursor-dot {
+    background: #ccff00;
+}
+
+/* Cursor hover states */
+.cursor-ring.hover {
+    width: 60px;
+    height: 60px;
+    border-color: var(--neon-lime);
+    background: rgba(204, 255, 0, 0.1);
+}
+
+.cursor-dot.hover {
+    width: 8px;
+    height: 8px;
+    background: var(--neon-lime);
+}
+
+/* Splash Screen Styles */
+.splash-screen {
+    position: fixed;
+    inset: 0;
+    background: #fafafa;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.splash-screen.dark-splash {
+    background: #0a0a0a;
+}
+
+.splash-logo {
+    position: relative;
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.splash-logo-inner {
+    border: 3px solid #000;
+    padding: 2px;
+    background: transparent;
+}
+
+.dark-splash .splash-logo-inner {
+    border-color: #ccff00;
+}
+
+.splash-logo-text {
+    background: #000;
+    color: #fff;
+    padding: 16px 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.dark-splash .splash-logo-text {
+    background: #ccff00;
+    color: #000;
+}
+
+.splash-progress {
+    width: 200px;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.1);
+    margin-top: 40px;
+    overflow: hidden;
+    border-radius: 2px;
+    opacity: 0;
+}
+
+.dark-splash .splash-progress {
+    background: rgba(204, 255, 0, 0.2);
+}
+
+.splash-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #000;
+    border-radius: 2px;
+}
+
+.dark-splash .splash-progress-bar {
+    background: #ccff00;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.8);
+}
+
+/* Hide cursor on splash screen */
+.splash-screen~.cursor-ring,
+.splash-screen~.cursor-dot {
+    opacity: 0;
+}
+
+/* Dark mode styles - applied via body class */
+body.dark-mode {
+    background: #0a0a0a;
+    color: #ffffff;
+}
+
+body.dark-mode .font-display {
+    color: #ffffff;
+}
+
+.font-display {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Technical line background */
+.tech-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.1;
+    transition: opacity 0.8s ease;
+}
+
+body.dark-mode .tech-lines {
+    opacity: 0.3;
+}
+
+body.dark-mode .tech-line {
+    stroke: #ccff00;
+    filter: drop-shadow(0 0 2px rgba(204, 255, 0, 0.5));
+}
+
+.tech-line {
+    position: absolute;
+    stroke: #1e293b;
+    stroke-width: 1;
+    fill: none;
+    transition: stroke 0.8s ease, filter 0.8s ease;
+}
+
+/* Neon effects */
+.neon-btn {
+    background: var(--neon-lime);
+    color: #000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.neon-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+}
+
+.neon-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.neon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(204, 255, 0, 0.4), 0 0 20px rgba(204, 255, 0, 0.3);
+}
+
+body.dark-mode .neon-btn:hover {
+    box-shadow: 0 10px 40px rgba(204, 255, 0, 0.6), 0 0 30px rgba(204, 255, 0, 0.4), 0 0 60px rgba(204, 255, 0, 0.2);
+}
+
+.neon-border {
+    border: 2px solid var(--neon-lime);
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+    transition: box-shadow 0.8s ease;
+}
+
+body.dark-mode .neon-border {
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.5), 0 0 40px rgba(204, 255, 0, 0.3), inset 0 0 20px rgba(204, 255, 0, 0.1);
+    animation: neonPulse 3s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(204, 255, 0, 0.5), 0 0 40px rgba(204, 255, 0, 0.3), inset 0 0 20px rgba(204, 255, 0, 0.1);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(204, 255, 0, 0.7), 0 0 60px rgba(204, 255, 0, 0.4), inset 0 0 30px rgba(204, 255, 0, 0.2);
+    }
+}
+
+/* Glass cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark-mode .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(204, 255, 0, 0.2);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(204, 255, 0, 0.05);
+}
+
+body.dark-mode .glass-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(204, 255, 0, 0.4);
+    box-shadow: 0 0 40px rgba(204, 255, 0, 0.2), inset 0 0 30px rgba(204, 255, 0, 0.1);
+}
+
+/* Menu overlay */
+.menu-overlay {
+    clip-path: circle(0% at calc(100% - 40px) 40px);
+    transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.menu-overlay.active {
+    clip-path: circle(150% at calc(100% - 40px) 40px);
+}
+
+/* Code blocks */
+.code-block {
+    background: #1e293b;
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.8s ease;
+}
+
+body.dark-mode .code-block {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(204, 255, 0, 0.3);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(204, 255, 0, 0.05);
+}
+
+.code-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(to right, #ff5f56, #ffbd2e, #27ca40);
+    opacity: 0.3;
+}
+
+body.dark-mode .code-block::before {
+    opacity: 0.5;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+}
+
+/* Skill bars */
+.skill-bar {
+    background: rgba(0, 0, 0, 0.1);
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+    transition: background 0.8s ease;
+}
+
+body.dark-mode .skill-bar {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.skill-fill {
+    height: 100%;
+    background: var(--neon-lime);
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.8s ease;
+}
+
+body.dark-mode .skill-fill {
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.8), 0 0 20px rgba(204, 255, 0, 0.4);
+}
+
+/* Terminal cursor */
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1em;
+    background: var(--neon-lime);
+    animation: blink 1s infinite;
+    margin-left: 2px;
+    transition: box-shadow 0.8s ease;
+}
+
+body.dark-mode .cursor {
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.8), 0 0 20px rgba(204, 255, 0, 0.4);
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Grid pattern */
+.grid-pattern {
+    background-image:
+        linear-gradient(rgba(30, 41, 59, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transition: opacity 0.8s ease;
+}
+
+body.dark-mode .grid-pattern {
+    background-image:
+        linear-gradient(rgba(204, 255, 0, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204, 255, 0, 0.08) 1px, transparent 1px);
+    opacity: 0.3;
+}
+
+/* Floating animation */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Project card hover */
+.project-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark-mode .project-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(204, 255, 0, 0.2);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .project-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 40px rgba(204, 255, 0, 0.2);
+    border-color: rgba(204, 255, 0, 0.4);
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.05);
+}
+
+/* Timeline */
+.timeline-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--neon-lime), transparent);
+    transition: box-shadow 0.8s ease;
+}
+
+body.dark-mode .timeline-line {
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.5), 0 0 20px rgba(204, 255, 0, 0.3);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    transition: background 0.8s ease;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+    transition: background 0.8s ease;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: #ccff00;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+}
+
+/* Text reveal */
+.reveal-text {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* Badge */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    background: rgba(204, 255, 0, 0.2);
+    border: 1px solid var(--neon-lime);
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    transition: all 0.8s ease;
+}
+
+body.dark-mode .badge {
+    background: rgba(204, 255, 0, 0.15);
+    color: #ccff00;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.3), inset 0 0 10px rgba(204, 255, 0, 0.05);
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+}
+
+/* Dark mode specific text colors */
+body.dark-mode .text-slate-600 {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+body.dark-mode .text-slate-900 {
+    color: #ffffff;
+}
+
+body.dark-mode .text-slate-500 {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.dark-mode .text-slate-400 {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+body.dark-mode .text-slate-700 {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+body.dark-mode .border-slate-200 {
+    border-color: rgba(204, 255, 0, 0.2);
+}
+
+body.dark-mode .border-slate-100 {
+    border-color: rgba(204, 255, 0, 0.1);
+}
+
+body.dark-mode .bg-slate-100 {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .bg-slate-50 {
+    background: #0a0a0a;
+}
+
+body.dark-mode .bg-slate-900 {
+    background: #000000;
+}
+
+body.dark-mode .bg-slate-950 {
+    background: #000000;
+}
+
+body.dark-mode .bg-white {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Navigation dark mode */
+body.dark-mode nav {
+    mix-blend-mode: normal;
+}
+
+body.dark-mode nav .border-white {
+    border-color: #ccff00;
+}
+
+body.dark-mode nav .text-white {
+    color: #ccff00;
+}
+
+body.dark-mode nav .bg-white {
+    background: #ccff00;
+}
+
+body.dark-mode nav .text-black {
+    color: #000;
+}
+
+/* Hero section dark mode enhancements */
+body.dark-mode .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(204, 255, 0, 0.15) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+body.dark-mode .hero-glow.active {
+    opacity: 1;
+}
+
+/* Particles */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ccff00;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+body.dark-mode .particle {
+    opacity: 0.6;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.8);
+    animation: particleFloat 10s infinite linear;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Status card dark mode */
+body.dark-mode .status-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(204, 255, 0, 0.3);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(204, 255, 0, 0.05);
+}
+
+/* Section transitions */
+section {
+    transition: background 0.8s ease, color 0.8s ease;
+}
+
+/* Dark mode toggle button */
+.dark-mode-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 2px solid transparent;
+    cursor: none;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .dark-mode-toggle {
+    background: #ccff00;
+    border-color: #ccff00;
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.6), 0 0 60px rgba(204, 255, 0, 0.3);
+}
+
+.dark-mode-toggle svg {
+    width: 28px;
+    height: 28px;
+    color: #fff;
+    transition: all 0.4s ease;
+}
+
+body.dark-mode .dark-mode-toggle svg {
+    color: #000;
+    transform: rotate(180deg);
+}
+
+/* Smooth transition for all elements */
+* {
+    transition-property: background-color, border-color, color, box-shadow, text-shadow;
+    transition-duration: 0.8s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Disable transition for specific elements that need instant response */
+.neon-btn,
+.menu-overlay,
+.project-card,
+.glass-card {
+    transition-duration: 0.3s, 0.8s;
+}
+
+/* Profile image dark mode */
+body.dark-mode #profileImage {
+    filter: grayscale(100%) contrast(1.1);
+}
+
+body.dark-mode #profileImage:hover {
+    filter: grayscale(0%) contrast(1.1);
+}
+
+/* Typing animation enhancement in dark mode */
+body.dark-mode .typing-glow {
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+}
+
+/* Menu items dark mode glow */
+body.dark-mode .menu-item {
+    text-shadow: 0 0 20px rgba(204, 255, 0, 0.3);
+}
+
+/* Contact section enhancements */
+body.dark-mode #contact {
+    background: linear-gradient(to bottom, #0a0a0a, #000000);
+}
+
+/* Footer dark mode */
+body.dark-mode footer {
+    background: #000;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Link hover effects in dark mode */
+body.dark-mode a:hover {
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+}
+
+/* Skills section dark mode */
+body.dark-mode #skills {
+    background: linear-gradient(to bottom, #000000, #0a0a0a);
+}
+
+/* Certification cards dark mode */
+body.dark-mode .cert-card {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(204, 255, 0, 0.3);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(204, 255, 0, 0.05);
+}
+
+body.dark-mode .cert-card:hover {
+    border-color: rgba(204, 255, 0, 0.6);
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.2), inset 0 0 30px rgba(204, 255, 0, 0.1);
+}
+
+/* Timeline dots dark mode */
+body.dark-mode .timeline-dot {
+    box-shadow: 0 0 15px rgba(204, 255, 0, 0.6);
+}
+
+/* Experience cards dark mode */
+body.dark-mode .experience-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(204, 255, 0, 0.2);
+}
+
+body.dark-mode .experience-card:hover {
+    border-color: rgba(204, 255, 0, 0.4);
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.15);
+}
+
+/* Year badges dark mode */
+body.dark-mode .year-badge {
+    background: rgba(204, 255, 0, 0.1);
+    border: 1px solid rgba(204, 255, 0, 0.3);
+    color: #ccff00;
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.2), inset 0 0 10px rgba(204, 255, 0, 0.05);
+}
+
+/* Social icons dark mode */
+body.dark-mode .social-icon {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(204, 255, 0, 0.2);
+}
+
+body.dark-mode .social-icon:hover {
+    background: #ccff00;
+    border-color: #ccff00;
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.6);
+}
+
+/* Navigation button dark mode */
+body.dark-mode #menuBtn {
+    border-color: #ccff00;
+    color: #ccff00;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode #menuBtn:hover {
+    background: #ccff00;
+    color: #000;
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.6);
+}
+
+/* Contact button dark mode */
+body.dark-mode .contact-btn {
+    border-color: rgba(204, 255, 0, 0.3);
+    color: #fff;
+}
+
+body.dark-mode .contact-btn:hover {
+    border-color: #ccff00;
+    color: #ccff00;
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.3);
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+}
+
+/* Section label dark mode */
+body.dark-mode .section-label {
+    color: #ccff00;
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+}
+
+/* Code syntax highlighting dark mode enhancement */
+body.dark-mode .code-keyword {
+    color: #ff79c6;
+    text-shadow: 0 0 5px rgba(255, 121, 198, 0.3);
+}
+
+body.dark-mode .code-string {
+    color: #f1fa8c;
+    text-shadow: 0 0 5px rgba(241, 250, 140, 0.3);
+}
+
+body.dark-mode .code-variable {
+    color: #8be9fd;
+    text-shadow: 0 0 5px rgba(139, 233, 253, 0.3);
+}
+
+body.dark-mode .code-comment {
+    color: #6272a4;
+}
+
+/* Animated background gradient for dark mode */
+body.dark-mode .animated-bg {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 80%, rgba(204, 255, 0, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(204, 255, 0, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 255, 136, 0.02) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    animation: bgPulse 10s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Scanline effect for dark mode */
+body.dark-mode .scanlines {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.03) 2px,
+            rgba(0, 0, 0, 0.03) 4px);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+body.dark-mode .scanlines.active {
+    opacity: 1;
+}
+
+/* Ensure interactive elements show custom cursor */
+a,
+button,
+input,
+textarea,
+[role="button"] {
+    cursor: none;
+}
