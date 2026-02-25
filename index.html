@@ -13,18 +13,14 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/svg+xml" href="resource/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="resource/logo.png">
 
 
- 
+
 </head>
 
 <body class="relative bg-neutral-50 text-slate-900">
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
 
     <!-- Splash Screen -->
     <div class="splash-screen" id="splashScreen">
@@ -40,18 +36,7 @@
         </div>
     </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-ring" id="cursorRing"></div>
-    <div class="cursor-dot" id="cursorDot"></div>
 
-    <!-- Animated background for dark mode -->
-    <div class="animated-bg"></div>
-
-    <!-- Scanline overlay -->
-    <div class="scanlines"></div>
-
-    <!-- Particles container -->
-    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
 
     <!-- Technical SVG Lines Background -->
     <div class="tech-lines" id="techLines">
@@ -73,22 +58,23 @@
     <!-- Navigation -->
     <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-6 flex justify-between items-start mix-blend-difference">
         <!-- Logo -->
-         <a href="#home">
-        <div class="relative group cursor-pointer">
-            <div
-                class="border-2 border-white p-1 transition-transform group-hover:scale-105 bg-black/20 backdrop-blur-sm">
-                <div class="bg-white text-black px-3 py-2 font-display font-bold text-xl tracking-tighter leading-none">
-                    NEZ<br>ZYN
+        <a href="#home">
+            <div class="relative group cursor-pointer">
+                <div
+                    class="border-2 border-white p-1 transition-transform group-hover:scale-105 bg-black/20 backdrop-blur-sm">
+                    <div
+                        class="bg-white text-black px-3 py-2 font-display font-bold text-xl tracking-tighter leading-none">
+                        NEZ<br>ZYN
+                    </div>
+                </div>
+                <div class="absolute -inset-1 bg-[#ccff00] -z-10 opacity-0 group-hover:opacity-100 transition-opacity">
                 </div>
             </div>
-            <div class="absolute -inset-1 bg-[#ccff00] -z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-            </div>
-        </div>
-    </a>
+        </a>
 
         <!-- Right Controls -->
         <div class="flex items-center gap-4">
-        
+
             <button id="menuBtn"
                 class="w-12 h-12 border-2 border-white text-white rounded-xl flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-sm">
                 <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -96,7 +82,7 @@
                     </path>
                 </svg>
             </button>
-            
+
         </div>
     </nav>
 
@@ -138,13 +124,9 @@
 
             <!-- Left Content -->
             <div class="order-2 md:order-1 space-y-6">
-                <div
-                    class="inline-flex items-center gap-2 px-4 py-2 mt-3 ml-24 rounded-full bg-slate-900 text-white text-xs font-mono">
-                    <span class="w-2 h-2 bg-[#ccff00] rounded-full animate-pulse"></span>
-                    AVAILABLE FOR OPPORTUNITIES
-                </div>
 
-                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-none tracking-tight">
+
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mt-4 leading-none tracking-tight">
                     NOUREDDINE<br>
                     <span
                         class="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-600">EZ-ZYN</span>
@@ -155,12 +137,12 @@
                     <span id="typewriter" class="typing-glow"></span><span class="cursor"></span>
                 </div>
 
-                <p class="text-lg text-slate-600 max-w-lg leading-relaxed">
+                <!-- <p class="text-lg text-slate-600 max-w-lg leading-relaxed">
                     Software Engineering student at ENSET Mohammedia specializing in distributed systems.
                     Bridging the gap between network infrastructure and modern web development.
-                </p>
+                </p> -->
 
-                <div class="flex flex-wrap gap-4 pt-4">
+                <div class="flex flex-wrap gap-4 pt-4 mt-12">
                     <a href="#projects"
                         class="neon-btn px-8 py-4 rounded-full font-bold text-sm flex items-center gap-2">
                         VIEW PROJECTS
@@ -180,48 +162,27 @@
                 </div>
 
                 <!-- Quick Info -->
-                <div class="flex gap-8 pt-8 border-t border-slate-200">
-                    <div>
-                        <div class="text-2xl font-display font-bold">3+</div>
-                        <div class="text-xs text-slate-500 uppercase tracking-wider">Years Coding</div>
-                    </div>
-                
-                    <div>
-                        <div class="text-2xl font-display font-bold">MONGODB</div>
-                        <div class="text-xs text-slate-500 uppercase tracking-wider">Certified</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl font-display font-bold">AWS</div>
-                        <div class="text-xs text-slate-500 uppercase tracking-wider">Cloud Foundations</div>
-                    </div>
-                
-                    <div>
-                        <div class="text-2xl font-display font-bold">ENSET</div>
-                        <div class="text-xs text-slate-500 uppercase tracking-wider">Engineering</div>
-                    </div>
-                </div>
-                
+
             </div>
 
             <!-- Right Content - Visual Content -->
-            <div class="order-1 md:order-2 relative">
+            <div class="order-1 md:order-2 relative -mt-32">
                 <div class="relative w-full aspect-square max-w-lg mx-auto">
                     <!-- Orbital Rings -->
                     <div
-                        class="absolute inset-0 border border-slate-200 dark:border-white/5 rounded-full animate-[spin_20s_linear_infinite]">
+                        class="absolute inset-0 border border-slate-200 rounded-full animate-[spin_20s_linear_infinite]">
                     </div>
                     <div
-                        class="absolute inset-4 border border-slate-300 dark:border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse]">
+                        class="absolute inset-4 border border-slate-300 rounded-full animate-[spin_15s_linear_infinite_reverse]">
                     </div>
                     <div
                         class="absolute inset-8 border border-[#ccff00]/20 rounded-full animate-[spin_30s_linear_infinite]">
                     </div>
 
                     <!-- Main Image Container -->
-                    <div class="absolute inset-12 rounded-full overflow-hidden glass-card neon-border group">
+                    <div class="absolute inset-12 rounded-full overflow-hidden glass-card neon-border">
                         <div class="scan-line"></div>
-                        <img src="resource/nn.png" alt="Noureddine EZ-ZYN"
-                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100"
+                        <img src="resource/nn.png" alt="Noureddine EZ-ZYN" class="w-full h-full object-cover"
                             id="profileImage">
 
                         <!-- Overlay Gradient -->
@@ -231,19 +192,19 @@
                     </div>
 
                     <!-- Floating Badges -->
-                    <div class="absolute -right-4 top-1/4 glass-card px-4 py-3 rounded-2xl animate-float shadow-lg">
+                    <!-- <div class="absolute -right-4 top-1/4 glass-card px-4 py-3 rounded-2xl animate-float shadow-lg">
                         <div class="flex items-center gap-3">
                             <div
                                 class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-xs font-bold text-white">
                                 RN</div>
                             <div>
                                 <div class="text-xs font-bold">React Native</div>
-                
+
                             </div>
                         </div>
-                    </div>
+                    </div> -->
 
-                    <div class="absolute -left-4 bottom-1/3 glass-card px-4 py-3 rounded-2xl animate-float shadow-lg"
+                    <!-- <div class="absolute -left-4 bottom-1/3 glass-card px-4 py-3 rounded-2xl animate-float shadow-lg"
                         style="animation-delay: 2s;">
                         <div class="flex items-center gap-3">
                             <div
@@ -253,10 +214,10 @@
                                 <div class="text-xs font-bold">Java/Spring</div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
 
                     <!-- CCNA Badge -->
-                    <div
+                    <!-- <div
                         class="absolute bottom-8 left-1/2 -translate-x-1/2 glass-card px-6 py-3 rounded-full border border-[#ccff00]/30">
                         <div class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-[#ccff00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -266,33 +227,7 @@
                             </svg>
                             <span class="text-xs font-mono text-[#ccff00]">CCNA CERTIFIED</span>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Left Side Status Card -->
-        <div class="fixed left-6 bottom-6 z-20 hidden lg:block">
-            <div
-                class="glass-card status-card p-4 rounded-xl max-w-xs shadow-xl transform hover:scale-105 transition-transform cursor-pointer group">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    <div class="text-[10px] font-bold tracking-widest text-slate-500 uppercase">Current Status</div>
-                </div>
-                <div class="text-sm font-semibold text-slate-900 mb-1">ENSET Mohammedia</div>
-                <div class="text-xs text-slate-600 mb-3">Software Engineering Student</div>
-
-                <div class="w-full h-px bg-slate-200 mb-3"></div>
-
-                <div class="flex items-center gap-2 text-[10px] text-slate-500">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
-                        </path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                    Mohammedia Morocco
+                    </div> -->
                 </div>
             </div>
         </div>
@@ -303,7 +238,6 @@
         <div class="max-w-6xl mx-auto">
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div class="space-y-6">
-                    <div class="section-label text-xs font-mono text-[#ccff00] mb-2">01 // ABOUT</div>
                     <h2 class="font-display text-4xl md:text-6xl font-bold">SOFTWARE <br><span
                             class="text-slate-400">ENGINEER</span></h2>
                     <div class="code-block rounded-xl p-6 text-sm">
@@ -345,7 +279,7 @@
                     <p class="text-lg text-slate-600 leading-relaxed">
                         My CCNA certification and VMware ESXi experience give me deep insight into the infrastructure
                         that powers modern applications. This systems-level thinking allows me to build software that's
-                        not just functional, but optimized, scalable, and resilient.
+                        not just functional, but optimized
                     </p>
 
                     <div class="grid grid-cols-2 gap-4 pt-4">
@@ -406,7 +340,7 @@
                                 <span class="text-[#ccff00] text-sm font-medium">Expert</span>
                             </div>
                         </div>
-                    
+
                         <!-- Skill Card 3 -->
                         <div
                             class="group relative bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-[#ccff00]/50 transition-all duration-300">
@@ -426,7 +360,7 @@
                         </div>
                     </div>
                 </div>
-            
+
                 <!-- Backend -->
                 <div class="glass-card bg-white/5 border border-white/10 rounded-2xl p-5">
                     <div class="flex items-center gap-3 mb-4">
@@ -447,7 +381,7 @@
                                 <div class="flex items-center gap-3">
                                     <div
                                         class="w-12 h-12 rounded-lg   flex items-center justify-center text-white text-2xl">
-                                    <img src="resource/spring.png" alt="">
+                                        <img src="resource/spring.png" alt="">
                                     </div>
                                     <div>
                                         <p class="font-medium text-white">Java /spring ecosystem</p>
@@ -464,7 +398,7 @@
                                 <div class="flex items-center gap-3">
                                     <div
                                         class="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl">
-                                    <img src="resource/laravel.png" alt="">
+                                        <img src="resource/laravel.png" alt="">
                                     </div>
                                     <div>
                                         <p class="font-medium text-white">Laravel</p>
@@ -474,10 +408,10 @@
                                 <span class="text-[#ccff00] text-sm font-medium">Advanced</span>
                             </div>
                         </div>
-                
+
                     </div>
                 </div>
-            
+
                 <!-- Database & Tools -->
                 <div class="glass-card bg-white/5 border border-white/10 rounded-2xl p-5">
                     <div class="flex items-center gap-3 mb-4">
@@ -532,7 +466,7 @@
                                 <div class="flex items-center gap-3">
                                     <div
                                         class="w-12 h-12 rounded-lg  to-rose-500 flex items-center justify-center text-white text-2xl">
-                                    <img src="resource/figma.png" alt="">
+                                        <img src="resource/figma.png" alt="">
                                     </div>
                                     <div>
                                         <p class="font-medium text-white">Figma</p>
@@ -543,7 +477,8 @@
                             </div>
                         </div>
                     </div>
-                </div>      </div>
+                </div>
+            </div>
 
             <!-- Certifications -->
             <div class="mt-16 grid md:grid-cols-4 gap-4">
@@ -573,8 +508,6 @@
             <div class="flex flex-col md:flex-row justify-between items-end mb-12">
                 <div>
                     <h2 class="font-display text-4xl md:text-6xl font-bold mb-4">FEATURED PROJECTS</h2>
-                    <p class="text-slate-600 max-w-xl">Real-world applications built with modern technologies and best
-                        practices.</p>
                 </div>
                 <a href="https://github.com" target="_blank"
                     class="mt-4 md:mt-0 text-sm font-semibold flex items-center gap-2 hover:text-[#ccff00] transition-colors">
@@ -588,7 +521,7 @@
 
             <div class="grid md:grid-cols-2 gap-8">
 
-                
+
                 <!-- Project 1 -->
 
                 <div class="project-card group bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100">
@@ -615,7 +548,7 @@
                             <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">MongoDB</span>
                             <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">Expo</span>
                         </div>
-                                        </div>
+                    </div>
                 </div>
 
                 <!-- Project 2 -->
@@ -649,67 +582,67 @@
 
                 <div class="project-card group bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100">
                     <div class="relative h-64 overflow-hidden bg-slate-900">
-                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-600/20 to-lime-600/20"></div>
-                
+                        <div class="absolute inset-0  bg-gradient-to-t from-orange-600/20 to-red-300/20"></div>
+
                         <div class="absolute inset-0 flex items-center justify-center">
                             <div class="text-5xl font-display font-bold text-white/10 text-center leading-tight">
-                               Madrasti
+                                Madrasti
                             </div>
                         </div>
-                
+
                         <div class="absolute top-4 right-4 flex gap-2">
                             <span class="badge">React Native</span>
                             <span class="badge">JWT</span>
                         </div>
                     </div>
-                
+
                     <div class="p-6">
                         <h3 class="font-display text-2xl font-bold mb-2">
                             Educational Institutions Directory
                         </h3>
-                
+
                         <p class="text-slate-600 text-sm mb-4">
                             Mobile application directory of educational institutions in Morocco.
                             Features secure JWT authentication, search, filtering, and detailed
                             institution profiles.
                         </p>
-                
+
                         <div class="flex flex-wrap gap-2 mb-4">
                             <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">React Native</span>
                             <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">JWT Auth</span>
                             <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">REST API</span>
                             <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">Expo</span>
                         </div>
-                        </div>
+                    </div>
                 </div>
 
                 <div class="project-card group bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100">
                     <div class="relative h-64 overflow-hidden bg-slate-900">
                         <div class="absolute inset-0 bg-gradient-to-br from-[#ccff00]/20 to-slate-700/30"></div>
-                
+
                         <div class="absolute inset-0 flex items-center justify-center">
                             <div class="text-5xl font-display font-bold text-white/10">
                                 PORTFOLIO
                             </div>
                         </div>
-                
+
                         <div class="absolute top-4 right-4 flex gap-2">
                             <span class="badge">HTML</span>
                             <span class="badge">Tailwind</span>
                             <span class="badge">GSAP</span>
                         </div>
                     </div>
-                
+
                     <div class="p-6">
                         <h3 class="font-display text-2xl font-bold mb-2">
                             Developer Portfolio
                         </h3>
-                
+
                         <p class="text-slate-600 text-sm mb-4">
                             Modern personal portfolio showcasing projects, experience, and skills.
-                            Features smooth animations, dark mode, custom cursor, and responsive design.
+                            Features smooth animations and responsive design.
                         </p>
-                
+
                         <div class="flex flex-wrap gap-2 mb-4">
                             <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">HTML</span>
                             <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">Tailwind CSS</span>
@@ -717,51 +650,52 @@
                             <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">GSAP</span>
                         </div>
                     </div>
-                    </div>
-                
+                </div>
+
             </div>
         </div>
     </section>
 
     <!-- Experience Section -->
-   <section id="experience" class="py-20 px-6 bg-slate-50">
+    <section id="experience" class="py-20 px-6 bg-slate-50">
         <div class="max-w-4xl mx-auto">
             <h2 class="font-display text-4xl md:text-6xl font-bold mb-12 text-center">EXPERIENCE & EDUCATION</h2>
 
             <div class="relative space-y-12 pl-8">
                 <div class="timeline-line"></div>
-<!-- Mobile App Internship -->
-<div class="relative experience-item">
-    <div class="timeline-dot absolute -left-10 top-0 w-4 h-4 rounded-full bg-[#ccff00] border-4 border-white shadow-lg">
-    </div>
+                <!-- Mobile App Internship -->
+                <div class="relative experience-item">
+                    <div
+                        class="timeline-dot absolute -left-10 top-0 w-4 h-4 rounded-full bg-[#ccff00] border-4 border-white shadow-lg">
+                    </div>
 
-    <div class="glass-card experience-card p-6 rounded-xl border-l-4 border-[#ccff00]">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2">
-            <h3 class="font-display text-xl font-bold">
-                Mobile Application Development Intern
-            </h3>
-            <span class="text-sm font-mono text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
-                2024 - 2025
-            </span>
-        </div>
+                    <div class="glass-card experience-card p-6 rounded-xl border-l-4 border-[#ccff00]">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2">
+                            <h3 class="font-display text-xl font-bold">
+                                Mobile Application Development Intern
+                            </h3>
+                            <span class="text-sm font-mono text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                                2024 - 2025
+                            </span>
+                        </div>
 
-        <div class="text-[#ccff00] font-semibold mb-2">
-            WebSecMession – Casablanca
-        </div>
+                        <div class="text-[#ccff00] font-semibold mb-2">
+                            WebSecMession – Casablanca
+                        </div>
 
-        <p class="text-slate-600 text-sm mb-3">
-            Développement d’une application mobile d’annuaire des établissements
-            d’enseignement au Maroc.
-        </p>
+                        <p class="text-slate-600 text-sm mb-3">
+                            Développement d’une application mobile d’annuaire des établissements
+                            d’enseignement au Maroc.
+                        </p>
 
-        <ul class="text-slate-600 text-sm space-y-1 list-disc list-inside">
-            <li>React Native mobile application development</li>
-            <li>JWT-based authentication and secure access</li>
-            <li>REST API integration</li>
-            <li>Listing, search, and filtering of educational institutions</li>
-        </ul>
-    </div>
-</div>
+                        <ul class="text-slate-600 text-sm space-y-1 list-disc list-inside">
+                            <li>React Native mobile application development</li>
+                            <li>JWT-based authentication and secure access</li>
+                            <li>REST API integration</li>
+                            <li>Listing, search, and filtering of educational institutions</li>
+                        </ul>
+                    </div>
+                </div>
 
                 <!-- ENSET -->
                 <div class="relative experience-item">
@@ -835,7 +769,7 @@
             </p>
 
             <div class="flex flex-col md:flex-row gap-6 justify-center mb-12">
-                <a href="mailto:noureddinezzyn@gmail.com"   target="_blank"
+                <a href="mailto:noureddinezzyn@gmail.com" target="_blank"
                     class="neon-btn px-8 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -886,21 +820,9 @@
         <p>&copy; 2024 Noureddine EZ-ZYN. Built with passion and caffeine.</p>
     </footer>
 
-    <!-- Dark Mode Toggle -->
-    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle Dark Mode">
-        <svg id="sunIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
-            </path>
-        </svg>
-        <svg id="moonIcon" class="hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
-            </path>
-        </svg>
-    </button>
 
-  <script src="script.js"></script>
+
+    <script src="script.js"></script>
 </body>
 
 </html>

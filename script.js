@@ -9,190 +9,46 @@
    let splashComplete = false;
 
    function initSplashScreen() {
-       // Check if dark mode was previously enabled
-       const wasDarkMode = localStorage.getItem('darkMode') === 'true';
-       if (wasDarkMode) {
-           splashScreen.classList.add('dark-splash');
-       }
-
        const tl = gsap.timeline({
            onComplete: () => {
                splashComplete = true;
-               // Fade out splash screen
                gsap.to(splashScreen, {
                    opacity: 0,
                    duration: 0.8,
                    ease: 'power2.inOut',
                    onComplete: () => {
                        splashScreen.style.display = 'none';
-                       // Start typewriter after splash
                        typeWriter();
                    }
                });
            }
        });
 
-       // Logo fade in and scale
        tl.to(splashLogo, {
            opacity: 1,
            scale: 1,
            duration: 1,
            ease: 'power3.out'
        })
-           // Progress bar fade in
            .to(splashProgress, {
                opacity: 1,
                duration: 0.5
            }, '-=0.5')
-           // Progress bar fill
            .to(splashProgressBar, {
                width: '100%',
                duration: 1.5,
                ease: 'power2.inOut'
            }, '-=0.3')
-           // Hold for a moment
            .to({}, { duration: 0.3 });
    }
 
-   // Custom Cursor
-   const cursorRing = document.getElementById('cursorRing');
-   const cursorDot = document.getElementById('cursorDot');
-   let mouseX = 0, mouseY = 0;
-   let ringX = 0, ringY = 0;
-   let dotX = 0, dotY = 0;
-   let isMoving = false;
-   let moveTimeout;
-
-   function initCustomCursor() {
-       // Check for touch device
-       if (window.matchMedia('(pointer: coarse)').matches) {
-           cursorRing.style.display = 'none';
-           cursorDot.style.display = 'none';
-           document.body.style.cursor = 'auto';
-           return;
-       }
-
-       document.addEventListener('mousemove', (e) => {
-           mouseX = e.clientX;
-           mouseY = e.clientY;
-           isMoving = true;
-
-           clearTimeout(moveTimeout);
-           moveTimeout = setTimeout(() => {
-               isMoving = false;
-           }, 100);
-       });
-
-       // Smooth cursor animation loop
-       function animateCursor() {
-           // Dot follows mouse directly with slight easing
-           dotX += (mouseX - dotX) * 0.2;
-           dotY += (mouseY - dotY) * 0.2;
-
-           // Ring follows with more lag for smooth feel
-           ringX += (mouseX - ringX) * 0.1;
-           ringY += (mouseY - ringY) * 0.1;
-
-           cursorDot.style.left = dotX + 'px';
-           cursorDot.style.top = dotY + 'px';
-           cursorRing.style.left = ringX + 'px';
-           cursorRing.style.top = ringY + 'px';
-
-           requestAnimationFrame(animateCursor);
-       }
-       animateCursor();
-
-       // Hover effects for interactive elements
-       const interactiveElements = document.querySelectorAll('a, button, input, textarea, [role="button"], .project-card, .glass-card');
-
-       interactiveElements.forEach(el => {
-           el.addEventListener('mouseenter', () => {
-               cursorRing.classList.add('hover');
-               cursorDot.classList.add('hover');
-           });
-
-           el.addEventListener('mouseleave', () => {
-               cursorRing.classList.remove('hover');
-               cursorDot.classList.remove('hover');
-           });
-       });
-   }
-
-   // Initialize splash and cursor when DOM is ready
    if (document.readyState === 'loading') {
        document.addEventListener('DOMContentLoaded', () => {
            initSplashScreen();
-           initCustomCursor();
        });
    } else {
        initSplashScreen();
-       initCustomCursor();
    }
-
-   // Dark Mode Toggle
-   const darkModeToggle = document.getElementById('darkModeToggle');
-   const sunIcon = document.getElementById('sunIcon');
-   const moonIcon = document.getElementById('moonIcon');
-   const heroGlow = document.getElementById('heroGlow');
-   const scanlines = document.querySelector('.scanlines');
-   let isDarkMode = localStorage.getItem('darkMode') === 'true';
-
-   // Apply dark mode if previously set
-   if (isDarkMode) {
-       document.body.classList.add('dark-mode');
-       sunIcon.classList.add('hidden');
-       moonIcon.classList.remove('hidden');
-       heroGlow.classList.add('active');
-       scanlines.classList.add('active');
-   }
-
-   // Create particles
-   function createParticles() {
-       const particlesContainer = document.getElementById('particles');
-       particlesContainer.innerHTML = '';
-       for (let i = 0; i < 50; i++) {
-           const particle = document.createElement('div');
-           particle.className = 'particle';
-           particle.style.left = Math.random() * 100 + '%';
-           particle.style.animationDelay = Math.random() * 10 + 's';
-           particle.style.animationDuration = (10 + Math.random() * 10) + 's';
-           particlesContainer.appendChild(particle);
-       }
-   }
-
-   if (isDarkMode) createParticles();
-
-   darkModeToggle.addEventListener('click', () => {
-       isDarkMode = !isDarkMode;
-       localStorage.setItem('darkMode', isDarkMode);
-       document.body.classList.toggle('dark-mode');
-
-       if (isDarkMode) {
-           sunIcon.classList.add('hidden');
-           moonIcon.classList.remove('hidden');
-           heroGlow.classList.add('active');
-           scanlines.classList.add('active');
-           createParticles();
-
-           gsap.to('.tech-line', {
-               stroke: '#ccff00',
-               duration: 0.8,
-               ease: 'power2.out'
-           });
-       } else {
-           sunIcon.classList.remove('hidden');
-           moonIcon.classList.add('hidden');
-           heroGlow.classList.remove('active');
-           scanlines.classList.remove('active');
-           document.getElementById('particles').innerHTML = '';
-
-           gsap.to('.tech-line', {
-               stroke: '#1e293b',
-               duration: 0.8,
-               ease: 'power2.out'
-           });
-       }
-   });
 
    // Menu Toggle
    const menuBtn = document.getElementById('menuBtn');
@@ -241,7 +97,6 @@
    const typewriterElement = document.getElementById('typewriter');
 
    function typeWriter() {
-       // Don't start until splash is complete
        if (!splashComplete) return;
 
        const currentPhrase = phrases[phraseIndex];
@@ -309,14 +164,6 @@
            duration: 1,
            ease: 'power2.out'
        });
-
-       if (isDarkMode) {
-           gsap.to('.particle', {
-               x: x * 0.2,
-               duration: 1,
-               ease: 'power2.out'
-           });
-       }
    });
 
    // Smooth scroll
@@ -333,18 +180,4 @@
    // Profile image error handling
    document.getElementById('profileImage').addEventListener('error', function () {
        this.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop';
-   });
-
-   // Add scroll-based animations for dark mode elements
-   ScrollTrigger.create({
-       trigger: '#about',
-       start: 'top center',
-       onEnter: () => {
-           if (isDarkMode) {
-               gsap.to('.code-block', {
-                   boxShadow: '0 0 30px rgba(204, 255, 0, 0.2)',
-                   duration: 0.5
-               });
-           }
-       }
    });
